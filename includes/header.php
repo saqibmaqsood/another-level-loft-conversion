@@ -13,14 +13,14 @@ if (!isset($phone)) {
     $phone = "0800 0862744";
 }
 $telHref = "tel:" . preg_replace('/\s+/', '', $phone);
-$homeHref = "index.php";
+$homeHref = "/";
 
 $navItems = [
-    ['key' => 'types', 'label' => 'Conversion Types', 'href' => 'conversion-types.php'],
-    ['key' => 'property', 'label' => 'Property Types', 'href' => 'property-types.php'],
-    ['key' => 'about', 'label' => 'About', 'href' => 'about.php'],
-    ['key' => 'gallery', 'label' => 'Gallery', 'href' => 'gallery.php'],
-    ['key' => 'contact', 'label' => 'Contact', 'href' => 'contact.php'],
+    ['key' => 'types', 'label' => 'Conversion Types', 'href' => 'conversion-types'],
+    ['key' => 'property', 'label' => 'Property Types', 'href' => 'property-types'],
+    ['key' => 'about', 'label' => 'About', 'href' => 'about'],
+    ['key' => 'gallery', 'label' => 'Gallery', 'href' => 'gallery'],
+    ['key' => 'contact', 'label' => 'Contact', 'href' => 'contact'],
 ];
 
 // Fetch Google Analytics / GTM IDs from database if present

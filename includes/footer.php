@@ -1,28 +1,28 @@
 <?php
 $footerTypes = [
-    ['label' => 'All conversion types', 'href' => 'conversion-types.php'],
-    ['label' => 'Velux', 'href' => 'velux-conversion.php'],
-    ['label' => 'Rear Dormer', 'href' => 'rear-dormer-conversion.php'],
-    ['label' => 'Hip-to-Gable', 'href' => 'hip-to-gable-conversion.php'],
-    ['label' => 'Hip-End Dormer', 'href' => 'hip-end-dormer-conversion.php'],
-    ['label' => 'Wrap Around', 'href' => 'wrap-around-conversion.php']
+    ['label' => 'All conversion types', 'href' => 'conversion-types'],
+    ['label' => 'Velux', 'href' => 'velux-conversion'],
+    ['label' => 'Rear Dormer', 'href' => 'rear-dormer-conversion'],
+    ['label' => 'Hip-to-Gable', 'href' => 'hip-to-gable-conversion'],
+    ['label' => 'Hip-End Dormer', 'href' => 'hip-end-dormer-conversion'],
+    ['label' => 'Wrap Around', 'href' => 'wrap-around-conversion']
 ];
 
 $footerProperties = [
-    ['label' => 'All property types', 'href' => 'property-types.php'],
-    ['label' => 'Terrace', 'href' => 'terrace-property.php'],
-    ['label' => 'Semi-detached', 'href' => 'semi-detached-property.php'],
-    ['label' => 'Detached', 'href' => 'detached-property.php'],
-    ['label' => 'Bungalow', 'href' => 'bungalow-property.php']
+    ['label' => 'All property types', 'href' => 'property-types'],
+    ['label' => 'Terrace', 'href' => 'terrace-property'],
+    ['label' => 'Semi-detached', 'href' => 'semi-detached-property'],
+    ['label' => 'Detached', 'href' => 'detached-property'],
+    ['label' => 'Bungalow', 'href' => 'bungalow-property']
 ];
 
 $footerAreas = [
-    ['label' => 'Bolton', 'href' => 'loft-conversions-in-bolton.php'],
-    ['label' => 'Manchester', 'href' => 'loft-conversions-in-manchester.php'],
-    ['label' => 'Preston', 'href' => 'loft-conversions-in-preston.php'],
-    ['label' => 'Bury', 'href' => 'loft-conversions-in-bury.php'],
-    ['label' => 'Warrington', 'href' => 'loft-conversions-in-warrington.php'],
-    ['label' => 'All 39 areas', 'href' => 'index.php#areas']
+    ['label' => 'Bolton', 'href' => 'loft-conversions-in-bolton'],
+    ['label' => 'Manchester', 'href' => 'loft-conversions-in-manchester'],
+    ['label' => 'Preston', 'href' => 'loft-conversions-in-preston'],
+    ['label' => 'Bury', 'href' => 'loft-conversions-in-bury'],
+    ['label' => 'Warrington', 'href' => 'loft-conversions-in-warrington'],
+    ['label' => 'All 39 areas', 'href' => '/#areas']
 ];
 
 $badges = ['VELUX Certified', 'Gas Safe', 'NIC EIC', 'Checkatrade'];

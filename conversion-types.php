@@ -9,40 +9,40 @@ $schemaJson = json_encode([
     "@type" => "ItemList",
     "name" => "Loft conversion types",
     "itemListElement" => [
-        ["@type" => "ListItem", "position" => 1, "name" => "Velux loft conversion", "url" => "/velux-conversion.php"],
-        ["@type" => "ListItem", "position" => 2, "name" => "Rear dormer loft conversion", "url" => "/rear-dormer-conversion.php"],
-        ["@type" => "ListItem", "position" => 3, "name" => "Hip-to-gable loft conversion", "url" => "/hip-to-gable-conversion.php"],
-        ["@type" => "ListItem", "position" => 4, "name" => "Hip-end dormer loft conversion", "url" => "/hip-end-dormer-conversion.php"],
-        ["@type" => "ListItem", "position" => 5, "name" => "Wrap around loft conversion", "url" => "/wrap-around-conversion.php"]
+        ["@type" => "ListItem", "position" => 1, "name" => "Velux loft conversion", "url" => "/velux-conversion"],
+        ["@type" => "ListItem", "position" => 2, "name" => "Rear dormer loft conversion", "url" => "/rear-dormer-conversion"],
+        ["@type" => "ListItem", "position" => 3, "name" => "Hip-to-gable loft conversion", "url" => "/hip-to-gable-conversion"],
+        ["@type" => "ListItem", "position" => 4, "name" => "Hip-end dormer loft conversion", "url" => "/hip-end-dormer-conversion"],
+        ["@type" => "ListItem", "position" => 5, "name" => "Wrap around loft conversion", "url" => "/wrap-around-conversion"]
     ]
 ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 
 $comparisonRows = [
     [
         'name' => 'Velux', 'price' => '6–8 weeks on site', 'weeks' => '6–8 weeks', 'area' => 'Existing footprint',
-        'planning' => 'Rarely needed', 'ok' => true, 'suits' => 'Lofts that already have 2.2m of headroom', 'href' => 'velux-conversion.php'
+        'planning' => 'Rarely needed', 'ok' => true, 'suits' => 'Lofts that already have 2.2m of headroom', 'href' => 'velux-conversion'
     ],
     [
         'name' => 'Rear Dormer', 'price' => '8 weeks on site', 'weeks' => '8 weeks', 'area' => '28–32 m²',
-        'planning' => 'Rarely needed', 'ok' => true, 'suits' => 'Terraces and semis wanting maximum floor area', 'href' => 'rear-dormer-conversion.php'
+        'planning' => 'Rarely needed', 'ok' => true, 'suits' => 'Terraces and semis wanting maximum floor area', 'href' => 'rear-dormer-conversion'
     ],
     [
         'name' => 'Hip-to-Gable', 'price' => '8–10 weeks on site', 'weeks' => '8–10 weeks', 'area' => '25–28 m²',
-        'planning' => 'Rarely needed', 'ok' => true, 'suits' => 'Hipped roofs — semis, detached, end-terraces', 'href' => 'hip-to-gable-conversion.php'
+        'planning' => 'Rarely needed', 'ok' => true, 'suits' => 'Hipped roofs — semis, detached, end-terraces', 'href' => 'hip-to-gable-conversion'
     ],
     [
         'name' => 'Hip-End Dormer', 'price' => '6–8 weeks on site', 'weeks' => '6–8 weeks', 'area' => '24–28 m²',
-        'planning' => 'Sometimes', 'ok' => true, 'suits' => 'Hipped roofs where a full gable would look wrong', 'href' => 'hip-end-dormer-conversion.php'
+        'planning' => 'Sometimes', 'ok' => true, 'suits' => 'Hipped roofs where a full gable would look wrong', 'href' => 'hip-end-dormer-conversion'
     ],
     [
         'name' => 'Wrap Around', 'price' => '8–10 weeks on site', 'weeks' => '8–10 weeks', 'area' => '40–46 m²',
-        'planning' => 'Often needed', 'ok' => false, 'suits' => 'Semis and detached needing two rooms plus a bathroom', 'href' => 'wrap-around-conversion.php'
+        'planning' => 'Often needed', 'ok' => false, 'suits' => 'Semis and detached needing two rooms plus a bathroom', 'href' => 'wrap-around-conversion'
     ]
 ];
 
 $detailedTypes = [
     [
-        'num' => '01', 'name' => 'Velux', 'price' => '6–8 weeks on site', 'href' => 'velux-conversion.php',
+        'num' => '01', 'name' => 'Velux', 'price' => '6–8 weeks on site', 'href' => 'velux-conversion',
         'glyph' => 'M6 30V15L24 4l18 11v15zM17 12l6 4M15 15l6 4',
         'meta' => '6–8 weeks on site',
         'body' => 'Rooflights are cut into the existing roof slope and nothing else about the roof changes. It is the cheapest and quickest conversion, and because the profile stays as it is, planning permission is rarely a question.',
@@ -53,7 +53,7 @@ $detailedTypes = [
         ]
     ],
     [
-        'num' => '02', 'name' => 'Rear Dormer', 'price' => '8 weeks on site', 'href' => 'rear-dormer-conversion.php',
+        'num' => '02', 'name' => 'Rear Dormer', 'price' => '8 weeks on site', 'href' => 'rear-dormer-conversion',
         'glyph' => 'M6 30V15L24 4l18 11v15zM16 30v-12h16v12M16 18h16',
         'meta' => '8 weeks · 28–32 m²',
         'body' => 'A flat-roof box built out across the rear slope. It gives more usable floor area than any other single-elevation option, with straight walls and full standing height where a rooflight room would have eaves.',
@@ -64,7 +64,7 @@ $detailedTypes = [
         ]
     ],
     [
-        'num' => '03', 'name' => 'Hip-to-Gable', 'price' => '8–10 weeks on site', 'href' => 'hip-to-gable-conversion.php',
+        'num' => '03', 'name' => 'Hip-to-Gable', 'price' => '8–10 weeks on site', 'href' => 'hip-to-gable-conversion',
         'glyph' => 'M4 30V13h16L34 5l6 4v21zM4 13h16V30',
         'meta' => '8–10 weeks · 25–28 m²',
         'body' => 'The sloping side of the roof is built up into a vertical gable wall. Its real value is often structural rather than spatial: squaring off the hip is what creates the headroom a compliant staircase and landing need.',
@@ -75,7 +75,7 @@ $detailedTypes = [
         ]
     ],
     [
-        'num' => '04', 'name' => 'Hip-End Dormer', 'price' => '6–8 weeks on site', 'href' => 'hip-end-dormer-conversion.php',
+        'num' => '04', 'name' => 'Hip-End Dormer', 'price' => '6–8 weeks on site', 'href' => 'hip-end-dormer-conversion',
         'glyph' => 'M6 30l6-14h24l6 14zM16 30v-8h12v8M16 22h12',
         'meta' => '6–8 weeks · 24–28 m²',
         'body' => 'A dormer inserted into the hipped end rather than the rear slope. You gain less floor area than a full gable but the roof keeps its original shape — which matters on a matched pair or inside a conservation area.',
@@ -86,7 +86,7 @@ $detailedTypes = [
         ]
     ],
     [
-        'num' => '05', 'name' => 'Wrap Around', 'price' => '8–10 weeks on site', 'href' => 'wrap-around-conversion.php',
+        'num' => '05', 'name' => 'Wrap Around', 'price' => '8–10 weeks on site', 'href' => 'wrap-around-conversion',
         'glyph' => 'M4 30V12h14L32 4l8 5v21zM4 12h14v18M18 30v-9h14v9',
         'meta' => '8–10 weeks · 40–46 m²',
         'body' => 'A hip-to-gable and a rear dormer built as one, wrapping the new floor around the corner. It is the largest conversion available and the only one that regularly delivers a genuine second floor rather than one big room.',
