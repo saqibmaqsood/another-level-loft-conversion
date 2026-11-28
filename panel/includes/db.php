@@ -179,11 +179,11 @@ function initDatabaseSchema(PDO $db): void {
         CREATE INDEX IF NOT EXISTS idx_chat_created ON chat_conversations(created_at);
     ");
 
-    // Seed Default Admin User: admin / Admin@1234
+    // Seed Default Admin User
     $stmt = $db->prepare("SELECT COUNT(*) FROM admin_users");
     $stmt->execute();
     if ((int)$stmt->fetchColumn() === 0) {
-        $defaultPassHash = password_hash('Admin@1234', PASSWORD_BCRYPT);
+        $defaultPassHash = password_hash('Lotuselises1', PASSWORD_BCRYPT);
         $insertUser = $db->prepare("
             INSERT INTO admin_users (username, password_hash, email, full_name)
             VALUES ('admin', :hash, 'info@anotherlevelloftconversions.co.uk', 'Another Level Administrator')

@@ -163,16 +163,6 @@ $csrfToken = getCSRFToken();
       align-items: center;
       gap: 10px;
     }
-    .credentials-hint {
-      margin-top: 20px;
-      padding: 12px 14px;
-      background: #F0FFF4;
-      border: 1px solid #C6F6D5;
-      border-radius: 6px;
-      font-size: 12px;
-      color: #22543D;
-      line-height: 1.5;
-    }
   </style>
 </head>
 <body class="login-body">
@@ -205,7 +195,7 @@ $csrfToken = getCSRFToken();
           name="username" 
           class="form-input" 
           value="<?php echo htmlspecialchars($username); ?>" 
-          placeholder="admin" 
+          placeholder="Enter username" 
           required 
           autofocus 
           autocomplete="username"
@@ -230,15 +220,10 @@ $csrfToken = getCSRFToken();
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
       </button>
     </form>
-
-    <div class="credentials-hint">
-      <strong>Initial Access:</strong> Username: <code>admin</code> | Password: <code>Admin@1234</code><br>
-      <span style="color:#718096;font-size:11px">You can change your password anytime inside Settings.</span>
-    </div>
   </div>
 
   <div style="text-align:center;margin-top:20px;font-size:12.5px;color:#A0AEC0">
-    <a href="../index.php" style="color:#CBD5E0;text-decoration:none">&larr; Return to Main Website</a>
+    <a href="/" style="color:#CBD5E0;text-decoration:none">&larr; Return to Main Website</a>
   </div>
 </div>
 
