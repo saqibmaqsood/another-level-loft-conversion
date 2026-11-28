@@ -83,7 +83,7 @@ if (!function_exists('getTownSlug')) {
               $slug = getTownSlug($t);
             ?>
               <li style="display:flex">
-                <a href="<?php echo $slug; ?>.php" class="town-pill <?php echo ($activeCity === $t) ? 'active' : ''; ?>">
+                <a href="<?php echo $slug; ?>" class="town-pill <?php echo ($activeCity === $t) ? 'active' : ''; ?>">
                   <?php echo $t; ?>
                 </a>
               </li>

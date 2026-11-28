@@ -34,9 +34,9 @@ include 'includes/header.php';
         <!-- Embedded Breadcrumb & Process Badge -->
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <nav aria-label="Breadcrumb" style="font-family:var(--font-sans);font-size:12.5px;color:#7A7A72;display:inline-flex;align-items:center;gap:6px">
-            <a href="index.php" style="color:#66665E;text-decoration:none;transition:color .2s ease" onmouseover="this.style.color='#3E5C32'" onmouseout="this.style.color='#66665E'">Home</a>
+            <a href="/" style="color:#66665E;text-decoration:none;transition:color .2s ease" onmouseover="this.style.color='#3E5C32'" onmouseout="this.style.color='#66665E'">Home</a>
             <span style="color:#C4C4BC;font-size:11px">/</span>
-            <a href="about.php" style="color:#66665E;text-decoration:none;transition:color .2s ease" onmouseover="this.style.color='#3E5C32'" onmouseout="this.style.color='#66665E'">About</a>
+            <a href="about" style="color:#66665E;text-decoration:none;transition:color .2s ease" onmouseover="this.style.color='#3E5C32'" onmouseout="this.style.color='#66665E'">About</a>
             <span style="color:#C4C4BC;font-size:11px">/</span>
             <span style="color:#2E4A22;font-weight:600" aria-current="page">Start To Finish</span>
           </nav>
@@ -62,7 +62,7 @@ include 'includes/header.php';
             <span>Book Free Survey</span>
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
           </a>
-          <a href="guarantee.php" class="btn-secondary hero-btn"><span class="hide-mobile">Read Our </span>6-Year Guarantee</a>
+          <a href="our-guarantee" class="btn-secondary hero-btn"><span class="hide-mobile">Read Our </span>6-Year Guarantee</a>
         </div>
 
         <div class="proc-hero-trust-bullets">
@@ -127,7 +127,7 @@ include 'includes/header.php';
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4"></polyline></svg>
             6-Year Written Guarantee
           </span>
-          <a href="guarantee.php" style="color:#4F6B42;text-decoration:none;font-weight:600">Learn more &rarr;</a>
+          <a href="our-guarantee" style="color:#4F6B42;text-decoration:none;font-weight:600">Learn more &rarr;</a>
         </div>
       </div>
     </div>

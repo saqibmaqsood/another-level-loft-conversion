@@ -57,12 +57,12 @@ $badges = ['VELUX Certified', 'Gas Safe', 'NIC EIC', 'Checkatrade'];
 
       <nav aria-label="Company info" class="footer-nav">
         <span class="footer-nav-title">About &amp; Process</span>
-        <a href="about.php">About Us</a>
-        <a href="start-to-finish-how-your-loft-is-built.php">How We Build (Process)</a>
-        <a href="our-guarantee.php">Our 6-Year Guarantee</a>
-        <a href="customer-testimonials.php">Customer Reviews</a>
-        <a href="gallery.php">Before &amp; After Gallery</a>
-        <a href="contact.php">Contact Us</a>
+        <a href="about">About Us</a>
+        <a href="start-to-finish-how-your-loft-is-built">How We Build (Process)</a>
+        <a href="our-guarantee">Our 6-Year Guarantee</a>
+        <a href="customer-testimonials">Customer Reviews</a>
+        <a href="gallery">Before &amp; After Gallery</a>
+        <a href="contact">Contact Us</a>
       </nav>
 
       <div class="footer-col">
@@ -95,9 +95,9 @@ $badges = ['VELUX Certified', 'Gas Safe', 'NIC EIC', 'Checkatrade'];
     <div class="footer-bottom">
       <span>&copy; <?php echo date('Y'); ?> Another Level Lofts NW LTD</span>
       <div class="footer-bottom-links">
-        <a href="terms-conditions.php">Terms &amp; Conditions</a>
-        <a href="our-guarantee.php">Guarantee</a>
-        <a href="privacy-cookies-policy.php">Privacy &amp; Cookies</a>
+        <a href="terms-conditions">Terms &amp; Conditions</a>
+        <a href="our-guarantee">Guarantee</a>
+        <a href="privacy-cookies-policy">Privacy &amp; Cookies</a>
       </div>
     </div>
 

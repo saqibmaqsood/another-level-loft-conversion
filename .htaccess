@@ -49,8 +49,21 @@ RewriteRule ^loft-conversions-in-ashton-under-lynne/?$ /loft-conversions-in-asht
 RewriteRule ^(altrincham|ashton-in-makerfield|ashton-under-lyne|blackpool|bolton|burnley|bury|chorley|chorlton|clitheroe|didsbury|eccles|garstang|horwich|kirkham|leyland|longridge|lymm|lytham-st-annes|lytham|manchester|middleton|oldham|ormskirk|penwortham|poulton|preston|reddish|sale|salford|skelmersdale|southport|st-helens|standish|stockport|stretford|thornton|warrington|westhoughton|wigan|worsley)(\.php)?/?$ /loft-conversions-in-$1 [R=301,L]
 
 # ------------------------------------------------------------------------------
-# 2. Extensionless PHP URL Handling (e.g. /about -> about.php)
+# 2. Extensionless PHP URL Handling & 301 Redirects (Strip .php from URLs)
 # ------------------------------------------------------------------------------
+
+# 1. 301 Redirect /index.php to root /
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+index\.php[\s?] [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# 2. 301 Redirect /page.php to /page (Clean URLs) - exclude POST, api/ and panel/
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+?)\.php[\s?] [NC]
+RewriteCond %{REQUEST_URI} !^/panel/ [NC]
+RewriteCond %{REQUEST_URI} !^/api/ [NC]
+RewriteRule ^(.+?)\.php$ /$1 [R=301,L]
+
+# 3. Internally rewrite extensionless URL to .php file
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.php -f

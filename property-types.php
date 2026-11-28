@@ -123,7 +123,7 @@ include 'includes/header.php';
           <!-- Embedded Breadcrumb & Badge -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
             <nav aria-label="Breadcrumb" class="breadcrumb-inline">
-              <a href="index.php">Home</a>
+              <a href="/">Home</a>
               <span class="crumb-sep">/</span>
               <span class="crumb-current" aria-current="page">Property Types</span>
             </nav>
@@ -457,7 +457,7 @@ include 'includes/header.php';
             <h2 id="types-h" class="heading-h2" style="max-width:24ch;margin:12px 0 0">Or start from the conversion type.</h2>
           </div>
           <div class="byconv-header-actions" style="display:flex;align-items:center;gap:12px">
-            <a href="conversion-types.php" class="btn-secondary byconv-all-btn" style="padding:10px 18px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+            <a href="conversion-types" class="btn-secondary byconv-all-btn" style="padding:10px 18px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
               <span>All conversion types</span>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
@@ -472,7 +472,7 @@ include 'includes/header.php';
           </div>
         </div>
         <div class="byconv-types-grid">
-          <a href="velux-conversion.php" class="byconv-type-card">
+          <a href="velux-conversion" class="byconv-type-card">
             <div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px">
                 <h3 style="font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.15;margin:0;color:#1A1A1A;font-weight:400">Velux</h3>
@@ -484,7 +484,7 @@ include 'includes/header.php';
               <span style="color:#4F6B42">£24,000</span><span style="color:#8A8A82">•</span><span style="color:#6B6B6B">3 wks</span>
             </div>
           </a>
-          <a href="rear-dormer-conversion.php" class="byconv-type-card">
+          <a href="rear-dormer-conversion" class="byconv-type-card">
             <div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px">
                 <h3 style="font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.15;margin:0;color:#1A1A1A;font-weight:400">Rear Dormer</h3>
@@ -496,7 +496,7 @@ include 'includes/header.php';
               <span style="color:#4F6B42">£50,000</span><span style="color:#8A8A82">•</span><span style="color:#6B6B6B">8 wks</span>
             </div>
           </a>
-          <a href="hip-to-gable-conversion.php" class="byconv-type-card">
+          <a href="hip-to-gable-conversion" class="byconv-type-card">
             <div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px">
                 <h3 style="font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.15;margin:0;color:#1A1A1A;font-weight:400">Hip-to-Gable</h3>
@@ -508,7 +508,7 @@ include 'includes/header.php';
               <span style="color:#4F6B42">£55,000</span><span style="color:#8A8A82">•</span><span style="color:#6B6B6B">8–10 wks</span>
             </div>
           </a>
-          <a href="hip-end-dormer-conversion.php" class="byconv-type-card">
+          <a href="hip-end-dormer-conversion" class="byconv-type-card">
             <div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px">
                 <h3 style="font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.15;margin:0;color:#1A1A1A;font-weight:400">Hip-End Dormer</h3>
@@ -520,7 +520,7 @@ include 'includes/header.php';
               <span style="color:#4F6B42">£40,000</span><span style="color:#8A8A82">•</span><span style="color:#6B6B6B">6–8 wks</span>
             </div>
           </a>
-          <a href="wrap-around-conversion.php" class="byconv-type-card">
+          <a href="wrap-around-conversion" class="byconv-type-card">
             <div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px">
                 <h3 style="font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.15;margin:0;color:#1A1A1A;font-weight:400">Wrap Around</h3>

@@ -425,7 +425,7 @@ include 'includes/header.php';
             <h2 id="types-h" class="heading-h2" style="max-width:26ch">Five ways up. We'll tell you which two suit your roof.</h2>
           </div>
           <div class="conv-types-actions" style="display:flex;align-items:center;gap:12px">
-            <a href="conversion-types.php" class="btn-secondary conv-types-btn" style="padding:13px 20px;font-size:15px;font-weight:600">Compare all five</a>
+            <a href="conversion-types" class="btn-secondary conv-types-btn" style="padding:13px 20px;font-size:15px;font-weight:600">Compare all five</a>
             <div class="carousel-nav-arrows">
               <button type="button" class="carousel-nav-btn carousel-prev-btn" aria-label="Previous conversion type">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -437,7 +437,7 @@ include 'includes/header.php';
           </div>
         </div>
         <div class="conversion-types-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px">
-          <a href="velux-conversion.php" class="conversion-card">
+          <a href="velux-conversion" class="conversion-card">
             <div class="conversion-card-img-wrap">
               <img src="images/another-area-loft-conversions-north-west-england-06.jpeg" alt="Velux Loft Conversion" class="real-img" loading="lazy">
             </div>
@@ -451,7 +451,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="rear-dormer-conversion.php" class="conversion-card">
+          <a href="rear-dormer-conversion" class="conversion-card">
             <div class="conversion-card-img-wrap">
               <img src="images/another-area-loft-conversions-north-west-england-07.jpeg" alt="Rear Dormer Loft Conversion" class="real-img" loading="lazy">
             </div>
@@ -465,7 +465,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="hip-to-gable-conversion.php" class="conversion-card">
+          <a href="hip-to-gable-conversion" class="conversion-card">
             <div class="conversion-card-img-wrap">
               <img src="images/another-area-loft-conversions-north-west-england-02.jpeg" alt="Hip-to-Gable Loft Conversion" class="real-img" loading="lazy">
             </div>
@@ -479,7 +479,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="wrap-around-conversion.php" class="conversion-card">
+          <a href="wrap-around-conversion" class="conversion-card">
             <div class="conversion-card-img-wrap">
               <img src="images/another-area-loft-conversions-north-west-england-04.jpeg" alt="Wrap Around Loft Conversion" class="real-img" loading="lazy">
             </div>
@@ -493,7 +493,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="hip-end-dormer-conversion.php" class="conversion-card">
+          <a href="hip-end-dormer-conversion" class="conversion-card">
             <div class="conversion-card-img-wrap">
               <img src="images/another-area-loft-conversions-north-west-england-05.jpeg" alt="Hip-End Dormer Loft Conversion" class="real-img" loading="lazy">
             </div>
@@ -519,7 +519,7 @@ include 'includes/header.php';
             <h2 id="prop-h" class="heading-h2" style="max-width:24ch">Your house decides what is possible.</h2>
           </div>
           <div class="prop-types-actions" style="display:flex;align-items:center;gap:12px">
-            <a href="property-types.php" class="btn-secondary prop-types-btn" style="padding:13px 20px;font-size:15px;font-weight:600">Compare all four</a>
+            <a href="property-types" class="btn-secondary prop-types-btn" style="padding:13px 20px;font-size:15px;font-weight:600">Compare all four</a>
             <div class="carousel-nav-arrows prop-carousel-arrows">
               <button type="button" class="carousel-nav-btn prop-prev-btn" aria-label="Previous property type">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -531,7 +531,7 @@ include 'includes/header.php';
           </div>
         </div>
         <div class="property-overview-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:#E4E4DF;border:1px solid #E4E4DF">
-          <a href="terrace-property.php" class="property-overview-card">
+          <a href="terrace-property" class="property-overview-card">
             <svg viewBox="0 0 48 32" width="52" height="35" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 30V14l10-8 10 8v16M24 30V14l10-8 10 8v16M14 30v-8h10v8"></path></svg>
             <span style="font-family:Newsreader,Georgia,serif;font-size:23px;line-height:1.15">Terrace</span>
             <span style="font-size:14px;line-height:1.6;color:#6B6B6B">No hip to square off and neighbours both sides, so the rear slope does the work.</span>
@@ -540,7 +540,7 @@ include 'includes/header.php';
             </span>
           </a>
 
-          <a href="semi-detached-property.php" class="property-overview-card">
+          <a href="semi-detached-property" class="property-overview-card">
             <svg viewBox="0 0 48 32" width="52" height="35" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 30V13l12-9 12 9v17M20 30V13M14 30v-7h12v7"></path></svg>
             <span style="font-family:Newsreader,Georgia,serif;font-size:23px;line-height:1.15">Semi-detached</span>
             <span style="font-size:14px;line-height:1.6;color:#6B6B6B">The most converted house in the North West, and the most flexible.</span>
@@ -549,7 +549,7 @@ include 'includes/header.php';
             </span>
           </a>
 
-          <a href="detached-property.php" class="property-overview-card">
+          <a href="detached-property" class="property-overview-card">
             <svg viewBox="0 0 48 32" width="52" height="35" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 30V14l16-10 16 10v16zM19 30v-8h10v8"></path></svg>
             <span style="font-family:Newsreader,Georgia,serif;font-size:23px;line-height:1.15">Detached</span>
             <span style="font-size:14px;line-height:1.6;color:#6B6B6B">Hips both sides on standalone plots. The most design freedom of any type.</span>
@@ -558,7 +558,7 @@ include 'includes/header.php';
             </span>
           </a>
 
-          <a href="bungalow-property.php" class="property-overview-card">
+          <a href="bungalow-property" class="property-overview-card">
             <svg viewBox="0 0 48 32" width="52" height="35" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 30V18l20-12 20 12v12zM18 30v-7h12v7"></path></svg>
             <span style="font-family:Newsreader,Georgia,serif;font-size:23px;line-height:1.15">Bungalow</span>
             <span style="font-size:14px;line-height:1.6;color:#6B6B6B">Shallow pitch, so headroom decides. Sometimes the roof comes off.</span>

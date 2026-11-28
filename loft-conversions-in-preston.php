@@ -62,7 +62,7 @@ include 'includes/header.php';
           <!-- Embedded Breadcrumb & Badge -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
             <nav aria-label="Breadcrumb" class="breadcrumb-inline">
-              <a href="index.php">Home</a>
+              <a href="/">Home</a>
               <span class="crumb-sep">/</span>
               <span class="crumb-current" aria-current="page"><?php echo $city; ?></span>
             </nav>
@@ -156,7 +156,7 @@ include 'includes/header.php';
             <span class="section-label">Portfolio</span>
             <h2 class="heading-h2" style="font-size:clamp(28px,4vw,44px);margin:12px 0 0">Recent projects near <?php echo $city; ?></h2>
           </div>
-          <a href="gallery.php" style="font-size:15px;font-weight:600;border-bottom:1px solid #6B8E5A;padding-bottom:3px">Full before / after gallery</a>
+          <a href="gallery" style="font-size:15px;font-weight:600;border-bottom:1px solid #6B8E5A;padding-bottom:3px">Full before / after gallery</a>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
           <?php foreach ($localProjects as $p): ?>
@@ -236,7 +236,7 @@ include 'includes/header.php';
                 <?php foreach ($nearby as $n): 
                   $nSlug = function_exists('getTownSlug') ? getTownSlug($n) : strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $n));
                 ?>
-                  <a href="<?php echo $nSlug; ?>.php" class="town-pill" style="font-size:12px;padding:7px 11px"><?php echo $n; ?></a>
+                  <a href="<?php echo $nSlug; ?>" class="town-pill" style="font-size:12px;padding:7px 11px"><?php echo $n; ?></a>
                 <?php endforeach; ?>
               </div>
             </div>

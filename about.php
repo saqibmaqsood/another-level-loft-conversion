@@ -36,7 +36,7 @@ include 'includes/header.php';
           <!-- Embedded Breadcrumb & Badge -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
             <nav aria-label="Breadcrumb" class="breadcrumb-inline">
-              <a href="index.php">Home</a>
+              <a href="/">Home</a>
               <span class="crumb-sep">/</span>
               <span class="crumb-current" aria-current="page">About us</span>
             </nav>
@@ -210,8 +210,8 @@ include 'includes/header.php';
                 </div>
               </dl>
               <div style="display:flex;gap:10px;margin-top:4px">
-                <a href="contact.php" class="btn-primary" style="flex:1;text-align:center;padding:11px 12px;font-size:13px;border-radius:6px">Contact Office</a>
-                <a href="customer-testimonials.php" class="btn-secondary" style="flex:1;text-align:center;padding:11px 12px;font-size:13px;border-radius:6px">Client Reviews</a>
+                <a href="contact" class="btn-primary" style="flex:1;text-align:center;padding:11px 12px;font-size:13px;border-radius:6px">Contact Office</a>
+                <a href="customer-testimonials" class="btn-secondary" style="flex:1;text-align:center;padding:11px 12px;font-size:13px;border-radius:6px">Client Reviews</a>
               </div>
             </div>
           </aside>

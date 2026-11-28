@@ -130,12 +130,12 @@ try {
     <!-- Primary Desktop Navigation with Full-Width Bayford Dropdowns -->
     <nav aria-label="Primary" class="nav-desktop">
       <?php if ($activePage !== 'home'): ?>
-        <a href="index.php" class="nav-link">HOME</a>
+        <a href="/" class="nav-link">HOME</a>
       <?php endif; ?>
 
       <!-- Conversion Types (All 6 Options in 2 Rows) -->
       <div class="nav-dropdown-wrapper has-bayford">
-        <a href="conversion-types.php" 
+        <a href="conversion-types" 
            class="nav-link nav-dropdown-trigger <?php echo ($activePage === 'types') ? 'active' : ''; ?>"
            <?php if ($activePage === 'types') echo 'aria-current="page"'; ?>>
           <span>LOFT CONVERSIONS</span>
@@ -162,7 +162,7 @@ try {
             <!-- Right Photo Cards Grid -->
             <div class="bayford-cards-grid grid-6">
               <!-- Card 1: Velux -->
-              <a href="velux-conversion.php" class="bayford-card">
+              <a href="velux-conversion" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/bayford-velux-loft.jpg" alt="Velux Loft Conversion" loading="lazy">
                 </div>
@@ -175,7 +175,7 @@ try {
               </a>
 
               <!-- Card 2: Rear Dormer -->
-              <a href="rear-dormer-conversion.php" class="bayford-card">
+              <a href="rear-dormer-conversion" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/bayford-dormer-loft.jpg" alt="Rear Dormer Loft Conversion" loading="lazy">
                 </div>
@@ -188,7 +188,7 @@ try {
               </a>
 
               <!-- Card 3: Hip-to-Gable -->
-              <a href="hip-to-gable-conversion.php" class="bayford-card">
+              <a href="hip-to-gable-conversion" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/bayford-hiptogable-loft.jpg" alt="Hip-to-Gable Loft Conversion" loading="lazy">
                 </div>
@@ -201,7 +201,7 @@ try {
               </a>
 
               <!-- Card 4: Hip-End Dormer -->
-              <a href="hip-end-dormer-conversion.php" class="bayford-card">
+              <a href="hip-end-dormer-conversion" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-06.jpeg" alt="Hip-End Dormer Loft Conversion" loading="lazy">
                 </div>
@@ -214,7 +214,7 @@ try {
               </a>
 
               <!-- Card 5: Wrap Around -->
-              <a href="wrap-around-conversion.php" class="bayford-card">
+              <a href="wrap-around-conversion" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-04.jpeg" alt="Wrap Around Loft Conversion" loading="lazy">
                 </div>
@@ -232,7 +232,7 @@ try {
 
       <!-- Property Types (All 4 Options in 2 Rows) -->
       <div class="nav-dropdown-wrapper has-bayford">
-        <a href="property-types.php" 
+        <a href="property-types" 
            class="nav-link nav-dropdown-trigger <?php echo ($activePage === 'property') ? 'active' : ''; ?>"
            <?php if ($activePage === 'property') echo 'aria-current="page"'; ?>>
           <span>PROPERTY TYPES</span>
@@ -259,7 +259,7 @@ try {
             <!-- Right 4 Photo Cards Column -->
             <div class="bayford-cards-grid grid-4">
               <!-- Card 1: Terrace -->
-              <a href="terrace-property.php" class="bayford-card">
+              <a href="terrace-property" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-01.jpeg" alt="Terrace House Loft Conversion" loading="lazy">
                 </div>
@@ -272,7 +272,7 @@ try {
               </a>
 
               <!-- Card 2: Semi-Detached -->
-              <a href="semi-detached-property.php" class="bayford-card">
+              <a href="semi-detached-property" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-04.jpeg" alt="Semi-Detached Loft Conversion" loading="lazy">
                 </div>
@@ -285,7 +285,7 @@ try {
               </a>
 
               <!-- Card 3: Bungalow -->
-              <a href="bungalow-property.php" class="bayford-card">
+              <a href="bungalow-property" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-09.jpeg" alt="Bungalow Loft Conversion" loading="lazy">
                 </div>
@@ -298,7 +298,7 @@ try {
               </a>
 
               <!-- Card 4: Detached -->
-              <a href="detached-property.php" class="bayford-card">
+              <a href="detached-property" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-10.jpeg" alt="Detached Property Loft Conversion" loading="lazy">
                 </div>
@@ -316,7 +316,7 @@ try {
 
       <!-- About Us / Company (All 4 Options in 2 Rows) -->
       <div class="nav-dropdown-wrapper has-bayford">
-        <a href="about.php" 
+        <a href="about" 
            class="nav-link nav-dropdown-trigger <?php echo in_array($activePage, ['about', 'start-to-finish', 'guarantee', 'testimonials']) ? 'active' : ''; ?>"
            <?php if ($activePage === 'about') echo 'aria-current="page"'; ?>>
           <span>COMPANY</span>
@@ -343,7 +343,7 @@ try {
             <!-- Right 4 Photo Cards Column -->
             <div class="bayford-cards-grid grid-4">
               <!-- Card 1: Build Process -->
-              <a href="start-to-finish-how-your-loft-is-built.php" class="bayford-card">
+              <a href="start-to-finish-how-your-loft-is-built" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-08.jpeg" alt="How Your Loft Is Built" loading="lazy">
                 </div>
@@ -356,7 +356,7 @@ try {
               </a>
 
               <!-- Card 2: 6-Year Guarantee -->
-              <a href="our-guarantee.php" class="bayford-card">
+              <a href="our-guarantee" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-02.jpeg" alt="Our 6-Year Guarantee" loading="lazy">
                 </div>
@@ -369,7 +369,7 @@ try {
               </a>
 
               <!-- Card 3: Testimonials -->
-              <a href="customer-testimonials.php" class="bayford-card">
+              <a href="customer-testimonials" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-05.jpeg" alt="Customer Testimonials" loading="lazy">
                 </div>
@@ -382,7 +382,7 @@ try {
               </a>
 
               <!-- Card 4: About Us -->
-              <a href="about.php" class="bayford-card">
+              <a href="about" class="bayford-card">
                 <div class="bayford-card-media">
                   <img src="images/another-area-loft-conversions-north-west-england-03.jpeg" alt="About Another Level" loading="lazy">
                 </div>
@@ -398,8 +398,8 @@ try {
         </div>
       </div>
 
-      <a href="gallery.php" class="nav-link <?php echo ($activePage === 'gallery') ? 'active' : ''; ?>">GALLERY</a>
-      <a href="contact.php" class="nav-link <?php echo ($activePage === 'contact') ? 'active' : ''; ?>">CONTACT</a>
+      <a href="gallery" class="nav-link <?php echo ($activePage === 'gallery') ? 'active' : ''; ?>">GALLERY</a>
+      <a href="contact" class="nav-link <?php echo ($activePage === 'contact') ? 'active' : ''; ?>">CONTACT</a>
     </nav>
 
     <!-- Header Actions (Direct Call + Clean CTA) -->
@@ -421,7 +421,7 @@ try {
   <nav aria-label="Mobile Navigation" class="nav-mobile-drawer">
     <div class="mobile-drawer-inner">
       <div class="mobile-nav-list">
-        <a href="index.php" class="mobile-nav-link <?php echo ($activePage === 'home') ? 'active' : ''; ?>">
+        <a href="/" class="mobile-nav-link <?php echo ($activePage === 'home') ? 'active' : ''; ?>">
           <span>Home</span>
         </a>
 
@@ -432,12 +432,12 @@ try {
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="mobile-accordion-content">
-            <a href="conversion-types.php" class="mobile-sublink overview-sublink">Overview — All 5 Types →</a>
-            <a href="velux-conversion.php" class="mobile-sublink">Velux Loft Conversion</a>
-            <a href="rear-dormer-conversion.php" class="mobile-sublink">Rear Dormer Conversion</a>
-            <a href="hip-to-gable-conversion.php" class="mobile-sublink">Hip-to-Gable Conversion</a>
-            <a href="hip-end-dormer-conversion.php" class="mobile-sublink">Hip-End Dormer Conversion</a>
-            <a href="wrap-around-conversion.php" class="mobile-sublink">Wrap Around Conversion</a>
+            <a href="conversion-types" class="mobile-sublink overview-sublink">Overview — All 5 Types →</a>
+            <a href="velux-conversion" class="mobile-sublink">Velux Loft Conversion</a>
+            <a href="rear-dormer-conversion" class="mobile-sublink">Rear Dormer Conversion</a>
+            <a href="hip-to-gable-conversion" class="mobile-sublink">Hip-to-Gable Conversion</a>
+            <a href="hip-end-dormer-conversion" class="mobile-sublink">Hip-End Dormer Conversion</a>
+            <a href="wrap-around-conversion" class="mobile-sublink">Wrap Around Conversion</a>
           </div>
         </div>
 
@@ -448,11 +448,11 @@ try {
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="mobile-accordion-content">
-            <a href="property-types.php" class="mobile-sublink overview-sublink">Overview — All Properties →</a>
-            <a href="terrace-property.php" class="mobile-sublink">Terraced Homes</a>
-            <a href="semi-detached-property.php" class="mobile-sublink">Semi-Detached Homes</a>
-            <a href="bungalow-property.php" class="mobile-sublink">Bungalow Conversions</a>
-            <a href="detached-property.php" class="mobile-sublink">Detached Homes</a>
+            <a href="property-types" class="mobile-sublink overview-sublink">Overview — All Properties →</a>
+            <a href="terrace-property" class="mobile-sublink">Terraced Homes</a>
+            <a href="semi-detached-property" class="mobile-sublink">Semi-Detached Homes</a>
+            <a href="bungalow-property" class="mobile-sublink">Bungalow Conversions</a>
+            <a href="detached-property" class="mobile-sublink">Detached Homes</a>
           </div>
         </div>
 
@@ -463,17 +463,17 @@ try {
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="mobile-accordion-content">
-            <a href="about.php" class="mobile-sublink">About Another Level</a>
-            <a href="start-to-finish-how-your-loft-is-built.php" class="mobile-sublink">How It's Built (8-Step Process)</a>
-            <a href="our-guarantee.php" class="mobile-sublink">Our 6-Year Guarantee</a>
-            <a href="customer-testimonials.php" class="mobile-sublink">Customer Testimonials</a>
+            <a href="about" class="mobile-sublink">About Another Level</a>
+            <a href="start-to-finish-how-your-loft-is-built" class="mobile-sublink">How It's Built (8-Step Process)</a>
+            <a href="our-guarantee" class="mobile-sublink">Our 6-Year Guarantee</a>
+            <a href="customer-testimonials" class="mobile-sublink">Customer Testimonials</a>
           </div>
         </div>
 
-        <a href="gallery.php" class="mobile-nav-link <?php echo ($activePage === 'gallery') ? 'active' : ''; ?>">
+        <a href="gallery" class="mobile-nav-link <?php echo ($activePage === 'gallery') ? 'active' : ''; ?>">
           <span>Gallery</span>
         </a>
-        <a href="contact.php" class="mobile-nav-link <?php echo ($activePage === 'contact') ? 'active' : ''; ?>">
+        <a href="contact" class="mobile-nav-link <?php echo ($activePage === 'contact') ? 'active' : ''; ?>">
           <span>Contact</span>
         </a>
       </div>

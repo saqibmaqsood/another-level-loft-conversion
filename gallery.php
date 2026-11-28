@@ -88,7 +88,7 @@ include 'includes/header.php';
     <section aria-labelledby="h1" class="border-bottom" style="background:#FAF9F5">
       <div style="max-width:1280px;margin:0 auto;padding:clamp(26px,3.2vw,42px) 20px clamp(18px,2.2vw,26px)">
         <nav aria-label="Breadcrumb" class="breadcrumb-inline" style="margin-bottom:10px">
-          <a href="index.php">Home</a>
+          <a href="/">Home</a>
           <span class="crumb-sep">/</span>
           <span class="crumb-current" aria-current="page">Gallery</span>
         </nav>

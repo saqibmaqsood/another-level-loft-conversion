@@ -115,9 +115,9 @@ include 'includes/header.php';
         <!-- Embedded Breadcrumb & Live Score Badge -->
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <nav aria-label="Breadcrumb" class="breadcrumb-inline">
-            <a href="index.php">Home</a>
+            <a href="/">Home</a>
             <span class="crumb-sep">/</span>
-            <a href="about.php">About</a>
+            <a href="about">About</a>
             <span class="crumb-sep">/</span>
             <span class="crumb-current" aria-current="page">Testimonials</span>
           </nav>

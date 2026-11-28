@@ -30,9 +30,9 @@ include 'includes/header.php';
         <!-- Embedded Breadcrumb & Assurance Tag -->
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <nav aria-label="Breadcrumb" class="breadcrumb-inline">
-            <a href="index.php">Home</a>
+            <a href="/">Home</a>
             <span class="crumb-sep">/</span>
-            <a href="about.php">About</a>
+            <a href="about">About</a>
             <span class="crumb-sep">/</span>
             <span class="crumb-current" aria-current="page">Our Guarantee</span>
           </nav>
@@ -56,7 +56,7 @@ include 'includes/header.php';
             <span>Book Free Survey</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
           </a>
-          <a href="start-to-finish-how-your-loft-is-built.php" class="btn-secondary hero-btn">See How We Build</a>
+          <a href="start-to-finish-how-your-loft-is-built" class="btn-secondary hero-btn">See How We Build</a>
         </div>
 
         <!-- Quick Trust Pill Row -->
@@ -363,7 +363,7 @@ include 'includes/header.php';
           </p>
         </div>
         <div class="guar-showcase-actions" style="display:flex;align-items:center;gap:12px">
-          <a href="gallery.php" class="btn-secondary guar-gallery-btn" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-size:14px">
+          <a href="gallery" class="btn-secondary guar-gallery-btn" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-size:14px">
             <span>View Full 40+ Project Gallery</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>

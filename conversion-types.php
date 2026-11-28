@@ -111,7 +111,7 @@ include 'includes/header.php';
           <!-- Embedded Breadcrumb & Badge -->
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
             <nav aria-label="Breadcrumb" class="breadcrumb-inline">
-              <a href="index.php">Home</a>
+              <a href="/">Home</a>
               <span class="crumb-sep">/</span>
               <span class="crumb-current" aria-current="page">Conversion Types</span>
             </nav>
@@ -430,7 +430,7 @@ include 'includes/header.php';
             <h2 id="prop-h" class="heading-h2" style="max-width:24ch;margin:12px 0 0">Or start from the house instead.</h2>
           </div>
           <div class="prop-header-actions" style="display:flex;align-items:center;gap:12px">
-            <a href="property-types.php" class="btn-secondary prop-all-btn" style="padding:10px 18px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
+            <a href="property-types" class="btn-secondary prop-all-btn" style="padding:10px 18px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px">
               <span>All property types</span>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
@@ -445,7 +445,7 @@ include 'includes/header.php';
           </div>
         </div>
         <div class="house-types-grid">
-          <a href="terrace-property.php" class="house-type-card">
+          <a href="terrace-property" class="house-type-card">
             <div>
               <div style="width:52px;height:36px;display:flex;align-items:center;justify-content:center;background:#F5F5F3;border:1px solid #EDEDE8;border-radius:4px;margin-bottom:14px">
                 <svg viewBox="0 0 48 32" width="38" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 30V14l10-8 10 8v16M24 30V14l10-8 10 8v16M14 30v-8h10v8"></path></svg>
@@ -460,7 +460,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="semi-detached-property.php" class="house-type-card">
+          <a href="semi-detached-property" class="house-type-card">
             <div>
               <div style="width:52px;height:36px;display:flex;align-items:center;justify-content:center;background:#F5F5F3;border:1px solid #EDEDE8;border-radius:4px;margin-bottom:14px">
                 <svg viewBox="0 0 48 32" width="38" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 30V13l12-9 12 9v17M20 30V13M14 30v-7h12v7"></path></svg>
@@ -475,7 +475,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="detached-property.php" class="house-type-card">
+          <a href="detached-property" class="house-type-card">
             <div>
               <div style="width:52px;height:36px;display:flex;align-items:center;justify-content:center;background:#F5F5F3;border:1px solid #EDEDE8;border-radius:4px;margin-bottom:14px">
                 <svg viewBox="0 0 48 32" width="38" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 30V14l16-10 16 10v16zM19 30v-8h10v8"></path></svg>
@@ -490,7 +490,7 @@ include 'includes/header.php';
             </div>
           </a>
 
-          <a href="bungalow-property.php" class="house-type-card">
+          <a href="bungalow-property" class="house-type-card">
             <div>
               <div style="width:52px;height:36px;display:flex;align-items:center;justify-content:center;background:#F5F5F3;border:1px solid #EDEDE8;border-radius:4px;margin-bottom:14px">
                 <svg viewBox="0 0 48 32" width="38" height="24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 30V18l20-12 20 12v12zM18 30v-7h12v7"></path></svg>
