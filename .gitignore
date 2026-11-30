@@ -22,3 +22,9 @@ yarn-debug.log*
 # Temporary video recordings
 *.mov
 *.mp4
+
+# Live SQLite database (contains API keys & client leads - never push to GitHub)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.db
