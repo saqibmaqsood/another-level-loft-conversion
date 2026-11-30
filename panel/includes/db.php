@@ -314,15 +314,27 @@ function migrateMultiSiteTables(PDO $db): void {
             ]);
             $stmt->execute([
                 3,
-                'site-3',
-                'Site 3 (Pending Name)',
-                'Site 3',
+                'loft-conversions-manchester-nw',
+                'Loft Conversions Manchester NW',
+                'Manchester NW',
                 '#7C3AED',
                 '#EDE9FE',
-                '',
-                '',
-                ''
+                'loftconversionsmanchesternw.co.uk',
+                '0161 4100155',
+                'info@loftconversionsmanchesternw.co.uk'
             ]);
+        } else {
+            // Auto-upgrade placeholder Site 3 if still pending
+            $db->exec("
+                UPDATE sites
+                SET site_key = 'loft-conversions-manchester-nw',
+                    name = 'Loft Conversions Manchester NW',
+                    short_name = 'Manchester NW',
+                    domain = 'loftconversionsmanchesternw.co.uk',
+                    phone = '0161 4100155',
+                    email = 'info@loftconversionsmanchesternw.co.uk'
+                WHERE id = 3 AND (site_key = 'site-3' OR name LIKE '%Pending%')
+            ");
         }
 
         // Add site_id to existing tables safely
