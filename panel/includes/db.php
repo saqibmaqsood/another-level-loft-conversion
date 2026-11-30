@@ -319,9 +319,9 @@ function migrateMultiSiteTables(PDO $db): void {
                 'Manchester NW',
                 '#7C3AED',
                 '#EDE9FE',
-                'loftconversionsmanchesternw.co.uk',
+                'manchesterloftconversionsnw.co.uk',
                 '0161 4100155',
-                'info@loftconversionsmanchesternw.co.uk'
+                'info@manchesterloftconversionsnw.co.uk'
             ]);
         } else {
             // Auto-upgrade placeholder Site 3 if still pending
@@ -330,10 +330,10 @@ function migrateMultiSiteTables(PDO $db): void {
                 SET site_key = 'loft-conversions-manchester-nw',
                     name = 'Loft Conversions Manchester NW',
                     short_name = 'Manchester NW',
-                    domain = 'loftconversionsmanchesternw.co.uk',
+                    domain = 'manchesterloftconversionsnw.co.uk',
                     phone = '0161 4100155',
-                    email = 'info@loftconversionsmanchesternw.co.uk'
-                WHERE id = 3 AND (site_key = 'site-3' OR name LIKE '%Pending%')
+                    email = 'info@manchesterloftconversionsnw.co.uk'
+                WHERE id = 3 AND (site_key = 'site-3' OR name LIKE '%Pending%' OR domain = 'loftconversionsmanchesternw.co.uk')
             ");
         }
 
