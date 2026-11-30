@@ -667,7 +667,7 @@ class BookingWidget {
               <input type="tel" class="form-input-base input-phone" value="${s.phone}" placeholder="e.g. 07700 900077" autocomplete="tel" required />
             </label>
             <label style="display:block">
-              <span style="display:block;font-size:13px;font-weight:600;margin-bottom:8px">Email <span style="font-weight:400;color:#6B6B6B">(for booking confirmation &amp; quote)</span></span>
+              <span style="display:block;font-size:13px;font-weight:600;margin-bottom:8px;white-space:nowrap">Email <span style="font-weight:400;color:#6B6B6B">(for confirmation)</span></span>
               <input type="email" class="form-input-base input-email" value="${s.email}" placeholder="e.g. david@example.co.uk" autocomplete="email" />
             </label>
           </div>
