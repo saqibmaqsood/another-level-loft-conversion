@@ -98,7 +98,7 @@ try {
 
   <!-- Application JS -->
   <script src="js/main.js" defer></script>
-  <script src="js/booking.js" defer></script>
+  <script src="js/booking.js?v=<?php echo file_exists(__DIR__ . '/../js/booking.js') ? filemtime(__DIR__ . '/../js/booking.js') : '20261130'; ?>" defer></script>
   <script src="js/events.js" defer></script>
 
   <?php if (isset($schemaJson)): ?>

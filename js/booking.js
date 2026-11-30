@@ -36,8 +36,14 @@ class BookingWidget {
   constructor(element, options = {}) {
     this.container = element;
     this.options = options;
-    this.year = 2026;
-    this.month = 9; // September (1-indexed)
+    const now = new Date();
+    this.todayYear = now.getFullYear();
+    this.todayMonth = now.getMonth() + 1; // 1-indexed
+    this.todayDay = now.getDate();
+    this.year = this.todayYear;
+    this.month = this.todayMonth;
+    this.monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    this.monthShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     this.isSubmitting = false;
 
     this.state = {
@@ -51,6 +57,8 @@ class BookingWidget {
       height: '',
       notSure: false,
       day: null,
+      selectedYear: null,
+      selectedMonth: null,
       slot: '',
       name: '',
       phone: '',
@@ -183,16 +191,58 @@ class BookingWidget {
     }
   }
 
-  getDateString(day) {
+  getDateString(day, year = null, month = null) {
     if (!day) return '';
-    const m = String(this.month).padStart(2, '0');
+    const y = year || this.year;
+    const m = String(month || this.month).padStart(2, '0');
     const d = String(day).padStart(2, '0');
-    return `${this.year}-${m}-${d}`;
+    return `${y}-${m}-${d}`;
   }
 
-  isSlotBooked(day, slotName) {
+  getSelectedDateString() {
+    if (!this.state.day) return '';
+    return this.getDateString(this.state.day, this.state.selectedYear || this.year, this.state.selectedMonth || this.month);
+  }
+
+  formatSelectedDate(short = false) {
+    if (!this.state.day) return '';
+    const y = this.state.selectedYear || this.year;
+    const mIdx = (this.state.selectedMonth || this.month) - 1;
+    if (short) {
+      return `${this.state.day} ${this.monthShort[mIdx]}`;
+    }
+    return `${this.state.day} ${this.monthNames[mIdx]} ${y}`;
+  }
+
+  canGoPrevMonth() {
+    return (this.year > this.todayYear) || (this.year === this.todayYear && this.month > this.todayMonth);
+  }
+
+  canGoNextMonth() {
+    const monthsDiff = (this.year - this.todayYear) * 12 + (this.month - this.todayMonth);
+    return monthsDiff < 6;
+  }
+
+  changeMonth(delta) {
+    if (delta < 0 && !this.canGoPrevMonth()) return;
+    if (delta > 0 && !this.canGoNextMonth()) return;
+    let newMonth = this.month + delta;
+    let newYear = this.year;
+    if (newMonth > 12) {
+      newMonth = 1;
+      newYear += 1;
+    } else if (newMonth < 1) {
+      newMonth = 12;
+      newYear -= 1;
+    }
+    this.year = newYear;
+    this.month = newMonth;
+    this.render();
+  }
+
+  isSlotBooked(day, slotName, year = null, month = null) {
     if (!day || !slotName) return false;
-    const dateStr = this.getDateString(day);
+    const dateStr = this.getDateString(day, year, month);
     return window.ALBookedSlots.some((b) => {
       return b.date === dateStr && b.slot.toLowerCase() === slotName.toLowerCase();
     });
@@ -224,7 +274,7 @@ class BookingWidget {
     } else if (s.step === 3) {
       if (!s.day || !s.slot) {
         errors.step3 = 'Choose an available survey date and time slot.';
-      } else if (this.isSlotBooked(s.day, s.slot)) {
+      } else if (this.isSlotBooked(s.day, s.slot, s.selectedYear, s.selectedMonth)) {
         errors.step3 = 'The chosen slot is already booked. Please pick another.';
       } else if (!s.name.trim() || !s.phone.trim()) {
         errors.step3 = 'Full name and phone number are required to confirm.';
@@ -247,7 +297,7 @@ class BookingWidget {
       address: s.address,
       loft_height: s.height,
       not_sure_height: s.notSure ? 1 : 0,
-      preferred_date: this.getDateString(s.day),
+      preferred_date: this.getSelectedDateString(),
       preferred_slot: s.slot,
       name: s.name,
       phone: s.phone,
@@ -362,6 +412,8 @@ class BookingWidget {
       height: '',
       notSure: false,
       day: null,
+      selectedYear: null,
+      selectedMonth: null,
       slot: '',
       name: '',
       phone: '',
@@ -397,7 +449,7 @@ class BookingWidget {
           </div>
           <h4 style="font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(24px,3.4vw,30px);line-height:1.15;margin:0 0 12px">Your survey is booked!</h4>
           <p style="font-size:16px;line-height:1.6;color:#1A1A1A;margin:0 0 6px">
-            ${s.day ? `${s.day} September 2026 &bull; <strong>${s.slot}</strong> slot &bull; ${s.postcode || 'Your property'}` : 'Details confirmed'}
+            ${s.day ? `${this.formatSelectedDate(false)} &bull; <strong>${s.slot}</strong> slot &bull; ${s.postcode || 'Your property'}` : 'Details confirmed'}
           </p>
           <p style="font-size:14px;line-height:1.65;color:#6B6B6B;margin:0;max-width:44ch">
             A confirmation email has been dispatched. Our team will call ${s.phone || 'you'} within one working day to confirm entry details. Your fixed written quote follows within a few days of the visit.
@@ -500,26 +552,43 @@ class BookingWidget {
         </div>
       `;
     } else if (s.step === 3) {
-      // Days generator for Sept 2026 (Starts Tuesday, 30 days)
-      let daysHtml = '<div style="border:none;background:none;padding:10px 0"></div>'; // Blank for Monday Sept 1st
-      for (let d = 1; d <= 30; d++) {
-        const dow = d % 7;
-        const isSaturday = dow === 5;
-        const isSunday = dow === 6;
-        const isWeekend = isSaturday || isSunday;
-        const isPast = d < 3;
+      // Dynamic calendar generator for current & future months
+      const monthName = this.monthNames[this.month - 1];
+      const daysInMonth = new Date(this.year, this.month, 0).getDate();
+      const firstDayMondayIdx = (new Date(this.year, this.month - 1, 1).getDay() + 6) % 7; // 0=Mon..6=Sun
+      const todayStart = new Date(this.todayYear, this.todayMonth - 1, this.todayDay);
+
+      let daysHtml = '';
+      for (let b = 0; b < firstDayMondayIdx; b++) {
+        daysHtml += '<div style="border:none;background:none;padding:10px 0"></div>';
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(this.year, this.month - 1, d);
+        const jsDow = cellDate.getDay(); // 0=Sun, 6=Sat
+        const isWeekend = (jsDow === 0 || jsDow === 6);
+        const isPast = cellDate < todayStart;
+        const isToday = (this.year === this.todayYear && this.month === this.todayMonth && d === this.todayDay);
         const isFull = this.isDayFullyBooked(d);
         const disabled = isWeekend || isPast || isFull;
-        const active = s.day === d;
+        const active = (s.day === d && (s.selectedYear || this.year) === this.year && (s.selectedMonth || this.month) === this.month);
+
+        let titleText = `${d} ${monthName} ${this.year}`;
+        if (isToday && isWeekend) titleText = `Today (${d} ${monthName}) — Closed (Mon–Fri)`;
+        else if (isToday && isFull) titleText = `Today (${d} ${monthName}) — All slots booked`;
+        else if (isToday) titleText = `Today — ${d} ${monthName} ${this.year}`;
+        else if (isPast) titleText = `${d} ${monthName} (Past date)`;
+        else if (isFull) titleText = `All slots booked for ${d} ${monthName}`;
+        else if (isWeekend) titleText = `${d} ${monthName} (Closed)`;
 
         daysHtml += `
           <button 
             type="button" 
-            class="calendar-day-btn ${active ? 'active' : ''} ${isFull ? 'fully-booked' : ''}" 
+            class="calendar-day-btn ${active ? 'active' : ''} ${isToday ? 'is-today' : ''} ${isFull ? 'fully-booked' : ''}" 
             data-day="${d}" 
             ${disabled ? 'disabled' : ''} 
-            title="${isFull ? 'All slots booked for this day' : (isWeekend ? `September ${d} (Closed)` : `September ${d}`)}"
-            aria-label="September ${d}"
+            title="${titleText}"
+            aria-label="${titleText}"
           >
             ${d}
           </button>
@@ -534,7 +603,7 @@ class BookingWidget {
 
       let slotsHtml = '';
       slots.forEach((slotInfo) => {
-        const isBooked = s.day ? this.isSlotBooked(s.day, slotInfo.name) : false;
+        const isBooked = s.day ? this.isSlotBooked(s.day, slotInfo.name, s.selectedYear, s.selectedMonth) : false;
         const isActive = s.slot === slotInfo.name && !isBooked;
 
         if (isBooked) {
@@ -566,7 +635,11 @@ class BookingWidget {
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;align-items:start">
             <div>
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-                <span style="font-size:15px;font-weight:600">September 2026</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button type="button" class="cal-nav-btn cal-prev-month" ${!this.canGoPrevMonth() ? 'disabled' : ''} aria-label="Previous month" title="Previous month">&lsaquo;</button>
+                  <span style="font-size:15px;font-weight:600;min-width:128px;text-align:center">${monthName} ${this.year}</span>
+                  <button type="button" class="cal-nav-btn cal-next-month" ${!this.canGoNextMonth() ? 'disabled' : ''} aria-label="Next month" title="Next month">&rsaquo;</button>
+                </div>
                 <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6B6B">Mon &ndash; Fri</span>
               </div>
               <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B6B6B;margin-bottom:6px;text-align:center">
@@ -577,7 +650,7 @@ class BookingWidget {
               </div>
             </div>
             <div>
-              <div style="font-size:15px;font-weight:600;margin-bottom:14px">Preferred time ${s.day ? `(Sept ${s.day})` : ''}</div>
+              <div style="font-size:15px;font-weight:600;margin-bottom:14px">Preferred time ${s.day ? `(${this.formatSelectedDate(true)})` : ''}</div>
               <div style="display:grid;gap:8px">
                 ${slotsHtml}
               </div>
@@ -644,16 +717,25 @@ class BookingWidget {
         return;
       }
 
+      // Step 3: Month Navigation
+      if (e.target.closest('.cal-prev-month:not(:disabled)')) {
+        this.changeMonth(-1);
+        return;
+      }
+      if (e.target.closest('.cal-next-month:not(:disabled)')) {
+        this.changeMonth(1);
+        return;
+      }
+
       // Step 3: Day
       const dayBtn = e.target.closest('.calendar-day-btn:not(:disabled)');
       if (dayBtn) {
         const day = parseInt(dayBtn.getAttribute('data-day'), 10);
-        // Clear slot if the previously chosen slot is booked on the new day
         let newSlot = this.state.slot;
-        if (newSlot && this.isSlotBooked(day, newSlot)) {
+        if (newSlot && this.isSlotBooked(day, newSlot, this.year, this.month)) {
           newSlot = '';
         }
-        this.setState({ day, slot: newSlot, errors: {} });
+        this.setState({ day, selectedYear: this.year, selectedMonth: this.month, slot: newSlot, errors: {} });
         return;
       }
 

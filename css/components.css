@@ -1223,6 +1223,66 @@
   color: #FFFFFF;
 }
 
+.calendar-day-btn.is-today {
+  position: relative;
+  border: 2px solid var(--color-primary);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.calendar-day-btn.is-today::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.calendar-day-btn.is-today.active {
+  color: #FFFFFF;
+}
+
+.calendar-day-btn.is-today.active::after {
+  background: #FFFFFF;
+}
+
+.calendar-day-btn.is-today:disabled {
+  border-color: var(--color-primary);
+  opacity: 0.65;
+  color: var(--color-primary);
+}
+
+.cal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #E2E2DC;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: var(--color-dark);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cal-nav-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
 .slot-btn {
   display: flex;
   align-items: baseline;
