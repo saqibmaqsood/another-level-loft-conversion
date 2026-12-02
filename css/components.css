@@ -2381,7 +2381,21 @@ a[href^="tel"]:hover {
 
   .booking-modal-panel .form-input-base {
     padding: 10px 12px;
-    font-size: 14px;
+    font-size: 16px !important;
+  }
+
+  /* Prevent iOS Safari auto-zoom on any form field focus (requires >= 16px) */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  input[type="password"],
+  textarea,
+  select,
+  .form-input-base,
+  .ai-chat-input {
+    font-size: 16px !important;
   }
 
   .booking-modal-close {
