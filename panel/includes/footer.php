@@ -5,7 +5,6 @@
         <div>&copy; <?php echo date('Y'); ?> <strong>Another Level Loft Conversions Ltd</strong> &bull; Leads Engine v2.0</div>
         <div style="display:flex;align-items:center;gap:16px">
           <span>Preston &bull; Manchester &bull; Lancashire &bull; Cheshire</span>
-          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#A0AEC0">PHP <?php echo phpversion(); ?> / SQLite</span>
         </div>
       </div>
     </footer>
@@ -362,6 +361,16 @@ document.addEventListener('submit', function(e) {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/panel/sw.js', { scope: '/panel/' }).catch(function(){});
   }
+
+  // Trigger colorful top progress bar on in-app navigation clicks
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('tel:') || href.startsWith('mailto:') || link.target === '_blank') return;
+    var bar = document.getElementById('alNavProgress');
+    if (bar) bar.classList.add('active');
+  });
 
   var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (isStandalone) return;

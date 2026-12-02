@@ -60,8 +60,20 @@ if (!isset($activeNav)) {
       input, textarea, select { font-size: 16px !important; }
       .site-tabs-bar { display: none !important; }
       .panel-topbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 1000 !important;
         padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
-        background: #FFFFFF !important;
+        padding-bottom: 12px !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      }
+      .panel-main {
+        padding-top: calc(64px + env(safe-area-inset-top, 0px)) !important;
       }
       .mobile-app-dock {
         height: auto !important;
@@ -83,6 +95,54 @@ if (!isset($activeNav)) {
       body.panel-body { overscroll-behavior-y: contain; }
       .panel-footer { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
     }
+    /* Colorful Top Navigation Progress Bar */
+    .al-nav-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 99999;
+      background: linear-gradient(90deg, #4F6B42, #1B75BC, #7C3AED, #4F6B42);
+      background-size: 200% 100%;
+      animation: alGradShift 1.2s linear infinite;
+      transition: width 0.25s ease, opacity 0.25s ease;
+      opacity: 0; pointer-events: none;
+    }
+    .al-nav-progress.active { width: 82%; opacity: 1; }
+    /* Colorful Branded App Launch Splash (Initial Launch Only) */
+    .al-pwa-splash {
+      position: fixed; inset: 0; z-index: 99998;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #2D4428 0%, #1B4F72 52%, #4C1D95 100%);
+      background-size: 200% 200%;
+      animation: alSplashBg 3s ease infinite;
+      color: #FFFFFF; font-family: 'Manrope', -apple-system, sans-serif;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .al-pwa-splash.show { display: flex; }
+    .al-pwa-splash.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+    .al-splash-icon {
+      width: 76px; height: 76px; border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(255, 255, 255, 0.2);
+      animation: alSplashPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .al-splash-title {
+      margin: 18px 0 4px; font-family: 'Newsreader', Georgia, serif;
+      font-size: 26px; font-weight: 500; letter-spacing: -0.01em;
+    }
+    .al-splash-sub {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78); font-weight: 600;
+    }
+    .al-splash-bar {
+      width: 140px; height: 4px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2); overflow: hidden; margin-top: 24px;
+    }
+    .al-splash-bar-fill {
+      width: 45%; height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #86EFAC, #60A5FA, #C084FC);
+      animation: alSplashLoad 0.9s ease-in-out infinite;
+    }
+    @keyframes alSplashBg { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    @keyframes alSplashPop { 0%{opacity:0;transform:scale(0.8) translateY(10px)} 100%{opacity:1;transform:scale(1) translateY(0)} }
+    @keyframes alSplashLoad { 0%{transform:translateX(-100%)} 100%{transform:translateX(320%)} }
+    @keyframes alGradShift { 0%{background-position:0% 0} 100%{background-position:200% 0} }
     .pwa-install-banner {
       position: fixed; bottom: 76px; right: 16px; z-index: 9990;
       display: none; align-items: center; gap: 10px;
@@ -119,6 +179,44 @@ if (!isset($activeNav)) {
   </script>
 </head>
 <body class="panel-body">
+
+<!-- Colorful Top Page Transition Bar -->
+<div class="al-nav-progress" id="alNavProgress" aria-hidden="true"></div>
+
+<!-- Branded Colorful App Launch Splash (Mobile / Standalone Initial Open) -->
+<div class="al-pwa-splash" id="alPwaSplash" aria-hidden="true">
+  <img src="/panel/icons/icon-192.png" alt="Another Level" class="al-splash-icon">
+  <div class="al-splash-title">Another Level</div>
+  <div class="al-splash-sub">Operations Hub</div>
+  <div class="al-splash-bar"><div class="al-splash-bar-fill"></div></div>
+</div>
+<script>
+(function() {
+  try {
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    var isMobile = window.innerWidth <= 768;
+    if ((isStandalone || isMobile) && !sessionStorage.getItem('al_splash_shown')) {
+      sessionStorage.setItem('al_splash_shown', '1');
+      var el = document.getElementById('alPwaSplash');
+      if (el) {
+        el.classList.add('show');
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            el.classList.add('hide');
+            setTimeout(function() { el.remove(); }, 380);
+          }, 420);
+        });
+        setTimeout(function() {
+          if (el && el.parentNode) {
+            el.classList.add('hide');
+            setTimeout(function() { if (el.parentNode) el.remove(); }, 380);
+          }
+        }, 1400);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 
 <div class="panel-wrapper">
   <!-- Mobile Sidebar Backdrop Overlay -->
