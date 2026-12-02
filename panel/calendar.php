@@ -9,9 +9,11 @@ $isAllSites = isAllSitesMode();
 $activeSite = getActiveSite();
 $siteFilter = buildSiteFilterSql('site_id', 'AND');
 
-// Handle Month & Year navigation
-$selectedYear  = isset($_GET['year']) ? (int)$_GET['year'] : 2026;
-$selectedMonth = isset($_GET['month']) ? (int)$_GET['month'] : 9;
+// Handle Month & Year navigation (default to current month & year)
+$currentYear   = (int)date('Y');
+$currentMonth  = (int)date('n');
+$selectedYear  = isset($_GET['year']) ? (int)$_GET['year'] : $currentYear;
+$selectedMonth = isset($_GET['month']) ? (int)$_GET['month'] : $currentMonth;
 
 if ($selectedMonth < 1) {
     $selectedMonth = 12;
@@ -140,8 +142,8 @@ require_once __DIR__ . '/includes/header.php';
           <a href="calendar.php?year=<?php echo $prevYear; ?>&month=<?php echo $prevMonth; ?>" class="btn btn-secondary btn-sm cal-nav-btn" title="Previous Month">
             <span class="cal-nav-arrow">&larr;</span> <span class="cal-nav-text-desktop">Previous Month</span><span class="cal-nav-text-mobile">Prev</span>
           </a>
-          <a href="calendar.php?year=2026&month=9" class="btn btn-secondary btn-sm cal-nav-btn cal-nav-today" title="Current Month">
-            <span class="cal-nav-text-desktop">Current (Sept 2026)</span><span class="cal-nav-text-mobile">Sept 2026</span>
+          <a href="calendar.php?year=<?php echo $currentYear; ?>&month=<?php echo $currentMonth; ?>" class="btn btn-secondary btn-sm cal-nav-btn cal-nav-today" title="Current Month">
+            <span class="cal-nav-text-desktop">Current (<?php echo date('M Y'); ?>)</span><span class="cal-nav-text-mobile"><?php echo date('M Y'); ?></span>
           </a>
           <a href="calendar.php?year=<?php echo $nextYear; ?>&month=<?php echo $nextMonth; ?>" class="btn btn-secondary btn-sm cal-nav-btn" title="Next Month">
             <span class="cal-nav-text-desktop">Next Month</span><span class="cal-nav-text-mobile">Next</span> <span class="cal-nav-arrow">&rarr;</span>

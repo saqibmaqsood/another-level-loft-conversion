@@ -55,9 +55,11 @@ if (!isset($activeNav)) {
   <style>
     /* Native App Feel & iOS Safe Area Polish */
     html { -webkit-tap-highlight-color: transparent; }
+    .site-tab-pill { white-space: nowrap; flex-shrink: 0; }
     @media (max-width: 768px) {
       input, textarea, select { font-size: 16px !important; }
       .mobile-app-dock { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .site-tabs-bar { display: none !important; }
     }
     @media all and (display-mode: standalone) {
       body.panel-body { overscroll-behavior-y: contain; }
