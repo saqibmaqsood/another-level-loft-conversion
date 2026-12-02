@@ -118,10 +118,55 @@ class BookingWidget {
     return `<span style="font-size:11px;color:#718096;font-weight:500">UK Coverage Check</span>`;
   }
 
+  lookupUkPostcodeLocal(rawPostcode) {
+    const clean = (rawPostcode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (clean.length < 5 || clean.length > 7) {
+      return { valid: false, error: 'Invalid UK postcode format (e.g. PR1 2AB, M1 1AA).' };
+    }
+    const incode = clean.slice(-3);
+    const outcode = clean.slice(0, -3);
+    const formatted = `${outcode} ${incode}`;
+    const ukRegex = /^([Gg][Ii][Rr]\s?0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9][A-Za-z]?))))\s?[0-9][A-Za-z]{2})$/;
+    if (!ukRegex.test(formatted)) {
+      return { valid: false, error: `Postcode '${formatted}' is not a valid UK format.` };
+    }
+
+    const nwOutcodes = {
+      M1: 'Manchester', M2: 'Manchester', M3: 'Manchester', M4: 'Manchester', M5: 'Salford', M6: 'Salford', M7: 'Salford',
+      M8: 'Manchester', M9: 'Manchester', M11: 'Manchester', M12: 'Manchester', M13: 'Manchester', M14: 'Manchester',
+      M15: 'Manchester', M16: 'Manchester', M17: 'Trafford', M18: 'Manchester', M19: 'Manchester',
+      M20: 'Didsbury', M21: 'Chorlton', M22: 'Manchester', M23: 'Manchester', M24: 'Middleton', M25: 'Prestwich',
+      M26: 'Radcliffe', M27: 'Swinton', M28: 'Worsley', M29: 'Tyldesley', M30: 'Eccles', M31: 'Manchester',
+      M32: 'Stretford', M33: 'Sale', M34: 'Denton', M35: 'Failsworth', M38: 'Little Hulton', M40: 'Manchester',
+      M41: 'Urmston', M43: 'Droylsden', M44: 'Irlam', M45: 'Whitefield', M46: 'Atherton', M50: 'Salford Quays',
+      BL1: 'Bolton', BL2: 'Bolton', BL3: 'Bolton', BL4: 'Bolton', BL5: 'Westhoughton', BL6: 'Horwich', BL7: 'Bolton', BL8: 'Bury', BL9: 'Bury',
+      PR1: 'Preston', PR2: 'Preston', PR3: 'Garstang', PR4: 'Kirkham', PR5: 'Preston', PR6: 'Chorley', PR7: 'Chorley',
+      PR8: 'Southport', PR9: 'Southport', PR25: 'Leyland', PR26: 'Leyland',
+      FY1: 'Blackpool', FY2: 'Blackpool', FY3: 'Blackpool', FY4: 'Blackpool', FY5: 'Thornton-Cleveleys', FY6: 'Poulton-le-Fylde', FY7: 'Fleetwood', FY8: 'Lytham St Annes',
+      WA1: 'Warrington', WA2: 'Warrington', WA3: 'Warrington', WA4: 'Warrington', WA5: 'Warrington',
+      WA9: 'St Helens', WA10: 'St Helens', WA11: 'St Helens', WA12: 'Newton-le-Willows', WA13: 'Lymm', WA14: 'Altrincham', WA15: 'Altrincham', WA16: 'Knutsford',
+      WN1: 'Wigan', WN2: 'Wigan', WN3: 'Wigan', WN4: 'Ashton-in-Makerfield', WN5: 'Wigan', WN6: 'Standish', WN7: 'Leigh', WN8: 'Skelmersdale',
+      OL1: 'Oldham', OL2: 'Oldham', OL3: 'Oldham', OL4: 'Oldham', OL5: 'Ashton-under-Lyne', OL6: 'Ashton-under-Lyne', OL7: 'Ashton-under-Lyne', OL8: 'Oldham', OL9: 'Oldham', OL10: 'Heywood', OL11: 'Rochdale', OL12: 'Rochdale',
+      BB1: 'Blackburn', BB2: 'Blackburn', BB7: 'Clitheroe', BB10: 'Burnley', BB11: 'Burnley', BB12: 'Burnley',
+      L39: 'Ormskirk', L40: 'Ormskirk', SK1: 'Stockport', SK2: 'Stockport', SK3: 'Stockport', SK4: 'Stockport', SK5: 'Reddish', SK7: 'Bramhall', SK8: 'Cheadle', SK9: 'Wilmslow'
+    };
+
+    const ukAreas = {
+      M: 'Manchester', BL: 'Bolton', PR: 'Preston', FY: 'Blackpool', WA: 'Warrington', WN: 'Wigan', OL: 'Oldham',
+      BB: 'Lancashire', SK: 'Stockport', L: 'Liverpool', CH: 'Chester', CW: 'Cheshire', LA: 'Lancaster',
+      SW: 'London', SE: 'London', NW: 'London', NE: 'Newcastle', E: 'London', W: 'London', N: 'London', EC: 'London', WC: 'London',
+      B: 'Birmingham', LS: 'Leeds', S: 'Sheffield', BD: 'Bradford', HD: 'Huddersfield', HX: 'Halifax', WF: 'Wakefield', YO: 'York',
+      NG: 'Nottingham', LE: 'Leicester', DE: 'Derby', ST: 'Stoke-on-Trent', CV: 'Coventry', BS: 'Bristol', CF: 'Cardiff', G: 'Glasgow', EH: 'Edinburgh'
+    };
+
+    const areaLetters = outcode.replace(/[0-9].*$/, '');
+    const town = nwOutcodes[outcode] || ukAreas[areaLetters] || 'UK Area';
+    return { valid: true, postcode: formatted, town };
+  }
+
   handlePostcodeVerify(rawPostcode) {
     clearTimeout(this.postcodeDebounceTimer);
     const clean = (rawPostcode || '').replace(/[^A-Za-z0-9]/g, '');
-    
     if (clean.length < 5) {
       this.state.postcodeStatus = null;
       this.state.postcodeInfo = null;
@@ -129,13 +174,8 @@ class BookingWidget {
       this.updateBadgeOnly();
       return;
     }
-
-    this.state.postcodeStatus = 'checking';
-    this.updateBadgeOnly();
-
-    this.postcodeDebounceTimer = setTimeout(() => {
-      this.verifyPostcodeImmediate(rawPostcode);
-    }, 450);
+    // Instant local validation (0ms — no slow external network delay)
+    this.verifyPostcodeImmediate(rawPostcode);
   }
 
   async verifyPostcodeImmediate(rawPostcode) {
@@ -146,41 +186,20 @@ class BookingWidget {
       return false;
     }
 
-    try {
-      const res = await fetch(`api/verify-postcode.php?postcode=${encodeURIComponent(rawPostcode)}`);
-      const data = await res.json();
-      if (data && data.success) {
-        this.state.postcodeStatus = 'valid';
-        this.state.postcode = data.postcode || this.state.postcode;
-        this.state.postcodeInfo = {
-          town: data.town || '',
-          county: data.county || '',
-          district: data.district || '',
-          region: data.region || ''
-        };
-        this.state.postcodeError = null;
-        this.updateBadgeOnly();
-
-        // Update input field text to normalized format (e.g. PR1 2AB) without re-rendering everything
-        const input = this.container.querySelector('.input-postcode');
-        if (input && data.postcode && input.value.replace(/\s+/g, '').toUpperCase() === clean.toUpperCase()) {
-          input.value = data.postcode;
-        }
-        return true;
-      } else {
-        this.state.postcodeStatus = 'invalid';
-        this.state.postcodeInfo = null;
-        this.state.postcodeError = data?.error || 'Unrecognised UK postcode. Please check.';
-        this.updateBadgeOnly();
-        return false;
-      }
-    } catch (e) {
-      // In case of local network issue, if regex passes allow it
+    const res = this.lookupUkPostcodeLocal(rawPostcode);
+    if (res.valid) {
       this.state.postcodeStatus = 'valid';
-      this.state.postcodeInfo = { town: 'UK Postcode' };
+      this.state.postcode = res.postcode;
+      this.state.postcodeInfo = { town: res.town };
       this.state.postcodeError = null;
       this.updateBadgeOnly();
       return true;
+    } else {
+      this.state.postcodeStatus = 'invalid';
+      this.state.postcodeInfo = null;
+      this.state.postcodeError = res.error;
+      this.updateBadgeOnly();
+      return false;
     }
   }
 
