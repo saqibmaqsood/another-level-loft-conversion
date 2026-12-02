@@ -45,10 +45,10 @@ if (!isset($activeNav)) {
 
   <!-- Scoped Admin Panel PWA Configuration (/panel/ only) -->
   <link rel="manifest" href="/panel/manifest.webmanifest">
-  <meta name="theme-color" content="#10161A">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Another Level">
   <link rel="apple-touch-icon" sizes="180x180" href="/panel/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/panel/icons/icon-192.png">
@@ -58,12 +58,30 @@ if (!isset($activeNav)) {
     .site-tab-pill { white-space: nowrap; flex-shrink: 0; }
     @media (max-width: 768px) {
       input, textarea, select { font-size: 16px !important; }
-      .mobile-app-dock { padding-bottom: env(safe-area-inset-bottom, 0px); }
       .site-tabs-bar { display: none !important; }
+      .panel-topbar {
+        padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+        background: #FFFFFF !important;
+      }
+      .mobile-app-dock {
+        height: auto !important;
+        min-height: 60px;
+        padding-top: 10px !important;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        overflow: visible !important;
+      }
+      .mobile-app-dock .dock-tab {
+        height: auto !important;
+        padding: 2px 0;
+        gap: 4px;
+      }
+      .panel-content {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+      }
     }
     @media all and (display-mode: standalone) {
       body.panel-body { overscroll-behavior-y: contain; }
-      .panel-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+      .panel-footer { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
     }
     .pwa-install-banner {
       position: fixed; bottom: 76px; right: 16px; z-index: 9990;

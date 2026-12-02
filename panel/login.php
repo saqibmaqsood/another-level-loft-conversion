@@ -43,7 +43,7 @@ $csrfToken = getCSRFToken();
   <meta name="theme-color" content="#10161A">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Another Level">
   <link rel="apple-touch-icon" sizes="180x180" href="/panel/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/panel/icons/icon-192.png">
