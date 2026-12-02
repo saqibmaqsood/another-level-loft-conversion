@@ -39,9 +39,47 @@ if (!isset($activeNav)) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title><?php echo htmlspecialchars($pageTitle); ?> &mdash; <?php echo $isAllSites ? 'Multi-Site Operations Hub' : htmlspecialchars($activeSite['short_name'] ?? 'Panel'); ?></title>
   <meta name="robots" content="noindex, nofollow">
+
+  <!-- Scoped Admin Panel PWA Configuration (/panel/ only) -->
+  <link rel="manifest" href="/panel/manifest.webmanifest">
+  <meta name="theme-color" content="#10161A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Another Level">
+  <link rel="apple-touch-icon" sizes="180x180" href="/panel/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/panel/icons/icon-192.png">
+  <style>
+    /* Native App Feel & iOS Safe Area Polish */
+    html { -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 768px) {
+      input, textarea, select { font-size: 16px !important; }
+      .mobile-app-dock { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    }
+    @media all and (display-mode: standalone) {
+      body.panel-body { overscroll-behavior-y: contain; }
+      .panel-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+    }
+    .pwa-install-banner {
+      position: fixed; bottom: 76px; right: 16px; z-index: 9990;
+      display: none; align-items: center; gap: 10px;
+      background: #10161A; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.14);
+      padding: 10px 14px; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+      font-family: 'Manrope', -apple-system, sans-serif; font-size: 13px; max-width: 310px;
+    }
+    @media (min-width: 992px) { .pwa-install-banner { bottom: 20px; } }
+    .pwa-install-btn {
+      background: #4F6B42; color: #FFFFFF; border: none; border-radius: 7px;
+      padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pwa-install-close {
+      background: none; border: none; color: #94A3B8; font-size: 18px; line-height: 1;
+      cursor: pointer; padding: 0 2px;
+    }
+  </style>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

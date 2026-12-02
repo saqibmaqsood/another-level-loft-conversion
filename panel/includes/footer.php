@@ -346,5 +346,67 @@ document.addEventListener('submit', function(e) {
   }
 }, true);
 </script>
+
+<!-- Scoped Panel PWA Install Banner & Service Worker -->
+<div class="pwa-install-banner" id="pwaInstallBanner" role="region" aria-label="Install Operations App">
+  <img src="/panel/icons/icon-192.png" alt="" width="30" height="30" style="border-radius:7px;flex-shrink:0">
+  <div style="flex:1;min-width:0;line-height:1.3">
+    <div style="font-weight:700;font-size:12.5px">Another Level App</div>
+    <div id="pwaInstallDesc" style="font-size:11px;color:#94A3B8">Install panel as a native app</div>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwaInstallBtn">Install</button>
+  <button type="button" class="pwa-install-close" id="pwaInstallClose" aria-label="Dismiss">&times;</button>
+</div>
+<script>
+(function() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/panel/sw.js', { scope: '/panel/' }).catch(function(){});
+  }
+
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) return;
+  try { if (localStorage.getItem('al_pwa_dismissed') === '1') return; } catch(e) {}
+
+  var banner = document.getElementById('pwaInstallBanner');
+  var btn = document.getElementById('pwaInstallBtn');
+  var closeBtn = document.getElementById('pwaInstallClose');
+  var desc = document.getElementById('pwaInstallDesc');
+  var deferredPrompt = null;
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function() {
+      banner.style.display = 'none';
+      try { localStorage.setItem('al_pwa_dismissed', '1'); } catch(e) {}
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (banner) banner.style.display = 'flex';
+  });
+
+  if (btn) {
+    btn.addEventListener('click', function() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function() {
+          deferredPrompt = null;
+          banner.style.display = 'none';
+        });
+      }
+    });
+  }
+
+  // iOS Safari guidance (does not support beforeinstallprompt)
+  var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  if (isIos && isSafari && banner && desc && btn) {
+    desc.textContent = 'Tap Share → Add to Home Screen';
+    btn.style.display = 'none';
+    banner.style.display = 'flex';
+  }
+})();
+</script>
 </body>
 </html>

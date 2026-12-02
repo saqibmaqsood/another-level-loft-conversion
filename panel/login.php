@@ -36,11 +36,17 @@ $csrfToken = getCSRFToken();
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Admin Login &mdash; Another Level Leads Engine</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="manifest" href="/panel/manifest.webmanifest">
+  <meta name="theme-color" content="#10161A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Another Level">
+  <link rel="apple-touch-icon" sizes="180x180" href="/panel/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/panel/icons/icon-192.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
@@ -229,5 +235,10 @@ $csrfToken = getCSRFToken();
   </div>
 </div>
 
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/panel/sw.js', { scope: '/panel/' }).catch(function(){});
+  }
+</script>
 </body>
 </html>
