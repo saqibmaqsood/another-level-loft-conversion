@@ -209,7 +209,7 @@ require_once __DIR__ . '/includes/header.php';
         <option value="all" <?php echo $statusFilter === 'all' ? 'selected' : ''; ?>>All Active Leads</option>
         <option value="new" <?php echo $statusFilter === 'new' ? 'selected' : ''; ?>>New Leads</option>
         <option value="survey_booked" <?php echo $statusFilter === 'survey_booked' ? 'selected' : ''; ?>>Survey Booked</option>
-        <option value="cad_sent" <?php echo $statusFilter === 'cad_sent' ? 'selected' : ''; ?>>CAD Sent</option>
+        <option value="cad_sent" <?php echo $statusFilter === 'cad_sent' ? 'selected' : ''; ?>>Quote Sent</option>
         <option value="won" <?php echo $statusFilter === 'won' ? 'selected' : ''; ?>>Won / Converted</option>
         <option value="lost" <?php echo $statusFilter === 'lost' ? 'selected' : ''; ?>>Lost</option>
         <option value="cancelled" <?php echo $statusFilter === 'cancelled' ? 'selected' : ''; ?>>Cancelled</option>
@@ -484,7 +484,7 @@ require_once __DIR__ . '/includes/header.php';
               <?php $st = strtolower($focusedLead['status'] ?? 'new'); ?>
               <option value="New" <?php echo $st === 'new' ? 'selected' : ''; ?>>New Lead</option>
               <option value="Survey Booked" <?php echo in_array($st, ['survey_booked', 'survey booked']) ? 'selected' : ''; ?>>Survey Booked</option>
-              <option value="CAD Sent" <?php echo in_array($st, ['cad_sent', 'cad sent']) ? 'selected' : ''; ?>>3D CAD Sent</option>
+              <option value="CAD Sent" <?php echo in_array($st, ['cad_sent', 'cad sent']) ? 'selected' : ''; ?>>Quote Sent</option>
               <option value="Won" <?php echo $st === 'won' ? 'selected' : ''; ?>>Won / Contract Signed</option>
               <option value="Lost" <?php echo $st === 'lost' ? 'selected' : ''; ?>>Lost / Declined</option>
               <option value="Cancelled" <?php echo $st === 'cancelled' ? 'selected' : ''; ?>>Cancelled</option>

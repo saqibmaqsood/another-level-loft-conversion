@@ -32,6 +32,7 @@ function getDb(): PDO {
         migrateEventsTrackingTable($db);
         migrateChatTable($db);
         migrateMultiSiteTables($db);
+        migrateEmailTemplates($db);
 
         return $db;
     } catch (PDOException $e) {
@@ -448,6 +449,31 @@ function seedEmailTemplates(PDO $db): void {
             ':subject' => $t['subject'],
             ':html' => $t['body_html']
         ]);
+    }
+}
+
+function migrateEmailTemplates(PDO $db): void {
+    try {
+        $row = $db->query("SELECT id, body_html FROM email_templates WHERE template_key = 'booking_confirmation' LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+        if ($row && !empty($row['body_html'])) {
+            $html = $row['body_html'];
+            if (stripos($html, 'CAD') !== false || stripos($html, 'deposit') !== false || stripos($html, '£0') !== false) {
+                $html = preg_replace(
+                    '/complimentary\s*<strong>\s*3D\s*CAD\s*architectural\s*drawing\s*<\/strong>/i',
+                    'detailed written proposal',
+                    $html
+                );
+                $html = preg_replace('/3D\s*CAD\s*architectural\s*drawing/i', 'detailed written proposal', $html);
+                $html = preg_replace('/<strong>\s*100%\s*Free,\s*£0\s*upfront\s*deposit,\s*and\s*no\s*sales\s*pressure\.\s*<\/strong>/i', '<strong>100% Free home survey with zero obligation and no sales pressure.</strong>', $html);
+                $html = preg_replace('/£0\s*upfront\s*deposit/i', 'zero obligation', $html);
+                $html = preg_replace('/0%\s*deposit/i', 'staged milestone payments', $html);
+
+                $upd = $db->prepare("UPDATE email_templates SET body_html = :html, updated_at = datetime('now') WHERE id = :id");
+                $upd->execute([':html' => $html, ':id' => $row['id']]);
+            }
+        }
+    } catch (Throwable $e) {
+        error_log('Failed to migrate email templates: ' . $e->getMessage());
     }
 }
 

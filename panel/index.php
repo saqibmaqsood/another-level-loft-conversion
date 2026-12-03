@@ -218,7 +218,7 @@ try {
     <div class="luxury-kpi-top">
       <span class="luxury-kpi-label">Active In-Flight</span>
       <span class="luxury-chip luxury-chip-blue">
-        <span><?php echo $cadSent; ?> CAD</span>
+        <span><?php echo $cadSent; ?> Quoted</span>
       </span>
     </div>
     <div class="luxury-kpi-val"><?php echo number_format($surveyBooked + $cadSent); ?></div>
