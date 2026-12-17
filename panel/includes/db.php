@@ -33,6 +33,7 @@ function getDb(): PDO {
         migrateChatTable($db);
         migrateMultiSiteTables($db);
         migrateEmailTemplates($db);
+        migrateBlockedDatesTable($db);
 
         return $db;
     } catch (PDOException $e) {
@@ -474,6 +475,25 @@ function migrateEmailTemplates(PDO $db): void {
         }
     } catch (Throwable $e) {
         error_log('Failed to migrate email templates: ' . $e->getMessage());
+    }
+}
+
+function migrateBlockedDatesTable(PDO $db): void {
+    try {
+        $db->exec("
+            CREATE TABLE IF NOT EXISTS blocked_dates (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                block_date TEXT NOT NULL,
+                slot TEXT NOT NULL DEFAULT 'All Day',
+                reason TEXT NOT NULL DEFAULT 'Holiday / Unavailable',
+                notes TEXT,
+                site_id INTEGER DEFAULT 0,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            );
+            CREATE INDEX IF NOT EXISTS idx_blocked_date ON blocked_dates(block_date);
+        ");
+    } catch (Throwable $e) {
+        error_log('Failed to migrate blocked_dates table: ' . $e->getMessage());
     }
 }
 

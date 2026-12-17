@@ -88,6 +88,28 @@ if (preg_match('/loft-conversions-in-([a-z-]+)/i', $sourcePage, $matches)) {
 $db = getDB();
 
 try {
+    // 0. Check if date/slot is blocked as a Holiday / Vacation
+    try {
+        $blkCheck = $db->prepare("
+            SELECT reason FROM blocked_dates
+            WHERE block_date = ?
+              AND (LOWER(slot) = 'all day' OR LOWER(slot) = LOWER(?))
+              AND (site_id = 0 OR site_id = ?)
+            LIMIT 1
+        ");
+        $blkCheck->execute([$preferredDate, $preferredSlot, $siteId]);
+        if ($blkRow = $blkCheck->fetch(PDO::FETCH_ASSOC)) {
+            http_response_code(409);
+            echo json_encode([
+                'success' => false,
+                'error' => "Sorry, {$preferredDate} ({$preferredSlot}) is currently unavailable ({$blkRow['reason']}). Please choose another date."
+            ]);
+            exit;
+        }
+    } catch (Throwable $e) {
+        // Ignore if table not initialized yet
+    }
+
     // 1. Check for slot collision on this platform
     $checkStmt = $db->prepare("
         SELECT id FROM bookings 
