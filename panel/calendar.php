@@ -320,11 +320,11 @@ require_once __DIR__ . '/includes/header.php';
                 <?php echo $day; ?>
               </span>
               <?php if ($hasAllDayBlock): ?>
-                <span class="badge cal-badge-holiday">BLOCKED</span>
+                <span class="badge cal-badge-holiday">OFF</span>
               <?php elseif ($isFull): ?>
                 <span class="badge cal-badge-full">FULL</span>
               <?php elseif ($blockCount > 0 && $slotCount === 0): ?>
-                <span class="badge cal-badge-holiday">BLOCKED</span>
+                <span class="badge cal-badge-holiday">OFF</span>
               <?php elseif ($slotCount > 0): ?>
                 <span class="badge cal-badge-booked">
                   <span class="booked-full"><?php echo $slotCount; ?> booked</span>
@@ -336,7 +336,7 @@ require_once __DIR__ . '/includes/header.php';
             <!-- Mobile Booking / Holiday Count Pill -->
             <?php if ($blockCount > 0): ?>
               <div class="cal-mobile-booking-pill cal-mobile-holiday-pill">
-                <span class="cal-mobile-count"><?php echo $slotCount > 0 ? ($slotCount . '+OFF') : 'OFF'; ?></span>
+                <span class="cal-mobile-count"><?php echo $slotCount > 0 ? ($slotCount . '·X') : 'X'; ?></span>
               </div>
             <?php elseif ($slotCount > 0): ?>
               <div class="cal-mobile-booking-pill">

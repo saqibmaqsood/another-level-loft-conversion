@@ -3836,7 +3836,7 @@ body.sidebar-compact .icon-to-normal {
 
   .calendar-days-grid {
     display: grid !important;
-    grid-template-columns: repeat(7, 1fr) !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
     grid-auto-rows: 52px !important;
     gap: 1px !important;
     background: #E2E8F0 !important;
@@ -3919,11 +3919,6 @@ body.sidebar-compact .icon-to-normal {
     font-size: 14px !important;
   }
 
-  .cal-mobile-holiday-pill {
-    background: #DC2626 !important;
-    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.35) !important;
-  }
-
   /* Mobile Booking Numbering / Count Badge */
   .cal-mobile-booking-pill {
     display: inline-flex !important;
@@ -3942,13 +3937,19 @@ body.sidebar-compact .icon-to-normal {
     box-shadow: 0 1px 2px rgba(21, 128, 61, 0.35) !important;
   }
 
+  .cal-mobile-booking-pill.cal-mobile-holiday-pill {
+    background: #DC2626 !important;
+    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.35) !important;
+  }
+
   /* Hide bulky details pills & badges inside cell on mobile */
   .cal-day-cell .cal-bookings-list {
     display: none !important;
   }
 
   .cal-day-top .cal-badge-booked,
-  .cal-day-top .cal-badge-full {
+  .cal-day-top .cal-badge-full,
+  .cal-day-top .cal-badge-holiday {
     display: none !important;
   }
 }
